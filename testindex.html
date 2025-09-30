@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ကံထူးရှင်များ ကြေညာခြင်း</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* GLOBAL RESET AND FONT */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            color: #fff; 
+        }
+
+        body {
+            background-color: #00001a; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 10vh; 
+            overflow-x: hidden; 
+        }
+
+        /* ======================================= */
+        /* 1. FIREWORKS BACKGROUND */
+        /* ======================================= */
+
+        .fireworks-sky { 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: -1; 
+            background: radial-gradient(circle at 50% 100%, #1a237e 0%, #00001a 70%); 
+        }
+
+        .firework-spark { 
+            position: absolute; 
+            width: 5px; 
+            height: 5px; 
+            border-radius: 50%; 
+            opacity: 0; 
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            z-index: -1; 
+            animation: sparkle 4s ease-out infinite; 
+        }
+        
+        /* မီးပန်းတစ်ခုစီအတွက် အရောင်နှင့် နေရာကွဲပြားစေရန် */
+        #spark1 { background-color: #ff99ff; top: 10%; left: 20%; animation-delay: 0s; }
+        #spark2 { background-color: #99ff99; top: 30%; left: 80%; animation-delay: 1.5s; }
+        #spark3 { background-color: #ffcc00; top: 50%; left: 45%; animation-delay: 3s; }
+        #spark4 { background-color: #66ccff; top: 70%; left: 15%; animation-delay: 4.5s; }
+        #spark5 { background-color: #ffffff; top: 25%; left: 60%; animation-delay: 6s; }
+        #spark6 { background-color: #ff6666; top: 15%; left: 5%; animation-delay: 0.5s;}
+        #spark7 { background-color: #ffff66; top: 80%; left: 70%; animation-delay: 2.5s;}
+        #spark8 { background-color: #cc66ff; top: 40%; left: 90%; animation-delay: 5s;}
+        
+        @keyframes sparkle {
+            0% { transform: scale(0.5); opacity: 0; box-shadow: 0 0 5px currentColor;}
+            10% { transform: scale(1); opacity: 1;}
+            70% { transform: scale(10); opacity: 0.5;}
+            100% { transform: scale(15); opacity: 0;}
+        }
+
+        /* ======================================= */
+        /* 2. MAIN CONTENT & BIG PRIZE CARDS */
+        /* ======================================= */
+
+        .pricing-container {
+            width: 95%; 
+            max-width: 1000px;
+            padding: 40px 10px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ***FONT SIZE EDIT*** */
+        h1 {
+            font-size: 40px; /* 60px မှ 40px သို့ ပြောင်းလဲ */
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: linear-gradient(180deg, #ffd700, #ffae00); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ***FONT SIZE EDIT*** */
+        .subtitle {
+            font-size: 16px; /* 18px မှ 16px သို့ ပြောင်းလဲ */
+            margin-bottom: 80px; 
+            opacity: 0.8;
+            line-height: 1.3;
+        }
+        
+        .plans-wrapper {
+            display: grid;
+            gap: 10px; 
+            justify-content: center;
+            grid-template-columns: repeat(3, 1fr); 
+            margin: 0 auto 50px auto;
+        }
+
+        /* Card Styles (ယခင်အတိုင်း) */
+        .pricing-card {
+            padding: 8px 3px; 
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.5s ease;
+            padding-bottom: 100%; 
+            position: relative; 
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transform-style: preserve-3d;
+        }
+        
+        .card-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); 
+            width: 90%; 
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Winner Content Styles */
+        .rank { font-size: 14px; font-weight: 600; color: #d8d8d8; margin-bottom: 10px; line-height: 1; }
+        
+        /* ***FONT SIZE EDIT*** */
+        .winner-id { 
+            font-size: 16px; /* 18px မှ 16px သို့ ပြောင်းလဲ */
+            font-weight: 800; 
+            margin-bottom: 15px; 
+            color: #ffffff; 
+            letter-spacing: 0.5px; 
+            word-break: break-all; 
+            padding-top: 5px;
+        }
+        
+        /* ***FONT SIZE EDIT*** */
+        .prize-amount { 
+            font-size: 14px; /* 16px မှ 14px သို့ ပြောင်းလဲ */
+            font-weight: 700; 
+            margin-bottom: 0; 
+            line-height: 1.1; 
+            padding: 8px 5px; 
+            border-radius: 5px; 
+            width: 95%; 
+            max-width: 95%; 
+            white-space: normal; 
+        }
+        
+        /* Gold Prize (Standard) */
+        .pricing-card.standard {
+            background: rgba(255, 255, 255, 0.25); 
+            border: 3px solid rgba(255, 215, 0, 0.8); 
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.6); 
+            transform: translateY(-15px) scale(1.08) scaleY(1.2); 
+        }
+        .standard .rank { color: #FFD700; margin-top: 0px; font-size: 16px; font-weight: 800;}
+        
+        /* ***FONT SIZE EDIT*** */
+        .standard .winner-id { 
+            font-size: 18px; /* 22px မှ 18px သို့ ပြောင်းလဲ */
+        } 
+        
+        .standard .prize-amount { background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.3)); color: #FFD700; }
+
+        /* Silver Prize */
+        .pricing-card.silver { border: 2px solid rgba(192, 192, 192, 0.6); box-shadow: 0 0 20px rgba(192, 192, 192, 0.3); }
+        .silver .rank { color: #C0C0C0; margin-top: 0;}
+        .silver .prize-amount { background: rgba(192, 192, 192, 0.2); color: #C0C0C0; }
+
+        /* Bronze Prize */
+        .pricing-card.bronze { border: 2px solid rgba(205, 127, 50, 0.6); box-shadow: 0 0 20px rgba(205, 127, 50, 0.3); }
+        .bronze .rank { color: #CD7F32; margin-top: 0;}
+        .bronze .prize-amount { background: rgba(205, 127, 50, 0.2); color: #CD7F32; }
+        
+        /* ======================================= */
+        /* 3. SMALL PRIZE TABLE STYLES (NEW DESIGN) */
+        /* ======================================= */
+
+        .small-prize-section {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: left;
+            padding-top: 20px; 
+            padding-bottom: 50px;
+        }
+
+        .prize-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 12px; 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); 
+        }
+
+        .prize-table th, .prize-table td {
+            padding: 15px 15px; 
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+            font-size: 14px;
+        }
+        
+        /* Table Head */
+        .prize-table thead th {
+            background-color: rgba(255, 255, 255, 0.15); 
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #d0faff; 
+            font-size: 16px;
+        }
+        
+        /* Table Rows */
+        .prize-table tbody tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.05); 
+        }
+
+        .prize-table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.1); 
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            body { padding-top: 5vh; }
+            .subtitle { margin-bottom: 40px; }
+            .plans-wrapper { margin-bottom: 60px; }
+            
+            /* Mobile Font Edits */
+            h1 { font-size: 28px; }
+            .subtitle { font-size: 14px; }
+            .winner-id { font-size: 14px; }
+            .prize-amount { font-size: 12px; }
+            .standard .winner-id { font-size: 16px; }
+
+            .prize-table { font-size: 12px; }
+            .prize-table th, .prize-table td { padding: 8px 10px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fireworks-sky">
+        <div class="firework-spark" id="spark1"></div>
+        <div class="firework-spark" id="spark2"></div>
+        <div class="firework-spark" id="spark3"></div>
+        <div class="firework-spark" id="spark4"></div>
+        <div class="firework-spark" id="spark5"></div>
+        <div class="firework-spark" id="spark6" style="background-color: #ff6666; top: 15%; left: 5%; animation-delay: 0.5s;"></div>
+        <div class="firework-spark" id="spark7" style="background-color: #ffff66; top: 80%; left: 70%; animation-delay: 2.5s;"></div>
+        <div class="firework-spark" id="spark8" style="background-color: #cc66ff; top: 40%; left: 90%; animation-delay: 5s;"></div>
+    </div>
+
+    <main class="pricing-container">
+        <h1>ကံထူးရှင်များ</h1>
+        <p class="subtitle">Iphone 17 Pro Max နှင့် ငွေသားကံစမ်းပွဲကြီး</p>
+
+        <div class="plans-wrapper">
+            
+            <div class="pricing-card silver">
+                <div class="card-content">
+                    <p class="rank">ဒုတိယဆု</p>
+                    <p class="winner-id">k*k*1*1</p>
+                    <p class="prize-amount">Iphone 17 Pro Max</p>
+                </div>
+            </div>
+
+            <div class="pricing-card standard">
+                <div class="card-content">
+                    <p class="rank">ပထမဆု</p>
+                    <p class="winner-id">k*k*1*1</p>
+                    <p class="prize-amount">Iphone 17 Pro Max</p>
+                </div>
+            </div>
+
+            <div class="pricing-card bronze">
+                <div class="card-content">
+                    <p class="rank">တတိယဆု</p>
+                    <p class="winner-id">k*k*1*1</p>
+                    <p class="prize-amount">Iphone 17 Pro Max</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="small-prize-section">
+            <table class="prize-table" id="small-winners-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Username</th>
+                        <th>Prize</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // Player 4 မှ Player 100 အထိ Winner များကို အလိုအလျောက် ထည့်သွင်းပေးသော function
+        const generateSmallWinners = () => {
+            const tableBody = document.querySelector('#small-winners-table tbody');
+            let html = '';
+            // နံပါတ် ၄ ကနေ ၁၀၀ အထိ Loop ပတ်၍ ထည့်သည်
+            for (let i = 4; i <= 100; i++) {
+                html += `
+                    <tr>
+                        <td>${i}</td>
+                        <td>Player ${i}</td>
+                        <td>1 သိန်း</td>
+                    </tr>
+                `;
+            }
+            tableBody.innerHTML = html;
+        };
+        
+        // Card Hover Effect အတွက် Script (ယခင်အတိုင်း)
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = (y - centerY) / 20; 
+                const rotateY = (x - centerX) / 20;
+                
+                if (card.classList.contains('standard')) {
+                    card.style.transform = `perspective(1000px) translateY(-15px) rotateX(${rotateX}deg) rotateY(${-rotateY}deg) scale(1.08) scaleY(1.2)`;
+                } else {
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${-rotateY}deg) scale(1.02)`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (card.classList.contains('standard')) {
+                    card.style.transform = 'perspective(1000px) translateY(-15px) rotateX(0) rotateY(0) scale(1.08) scaleY(1.2)';
+                } else {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+                }
+            });
+        });
+        
+        // Page စတင် load ချိန်တွင် function နှစ်ခုလုံးကို ခေါ်သည်
+        window.addEventListener('load', () => {
+            generateSmallWinners();
+        });
+    </script>
+</body>
+</html>
